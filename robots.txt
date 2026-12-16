@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /send.php
+
+# Замініть example.com на ваш домен
+Sitemap: https://example.com/sitemap.xml
