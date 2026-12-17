@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
      і запропонує зателефонувати). Варіанти:
        'send.php'                    — PHP-скрипт у комплекті (Telegram / e-mail), див. README
        'https://ваша-crm/webhook'    — будь-який вебхук CRM, що приймає JSON POST */
-  LEAD_ENDPOINT: '',
+  LEAD_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwdL_yVaVMJF9rd-fQCrjCEa_pXiYgVsx-mUplFGSTSmugRC2RcDKnPrjH6UBAG6Wmy/exec', // Google Таблиця «Заявки Малютянка» + Telegram
 
   /* Карта. Вставте посилання з Google Maps → «Поділитися» → «Вбудувати карту» (лише src).
      Поки порожньо — показується загальна карта села Малютянка. */

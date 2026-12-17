@@ -382,10 +382,13 @@
     var btnText = btn.textContent;
     btn.disabled = true; btn.textContent = 'Надсилаємо…';
 
+    // text/plain — «простий» запит без попередньої CORS-перевірки:
+    // так його приймає Google Apps Script і будь-який вебхук, що читає JSON із тіла.
     fetch(CFG.LEAD_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(lead)
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(lead),
+      redirect: 'follow'
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json().catch(function () { return {}; });
