@@ -32,12 +32,18 @@ favicon.svg, robots.txt, sitemap.xml
 
 ## Підключення заявок
 
-**Telegram / e-mail (PHP-хостинг):** відкрийте `send.php`, заповніть `TG_BOT_TOKEN` і `TG_CHAT_ID` (та/або `MAIL_TO`), потім у `js/config.js` вкажіть `LEAD_ENDPOINT: 'send.php'`.
+**Зараз підключено: Google Таблиця «Заявки Малютянка» + Telegram** через Google Apps Script.
+Кожна заявка з форми додається рядком у таблицю (з UTM-мітками) і приходить повідомленням у Telegram.
 
-**CRM:** вкажіть у `LEAD_ENDPOINT` адресу вебхука CRM. Форма надсилає JSON:
-`name, phone (+380XXXXXXXXX), page, referrer, created_at, utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid`.
+- Адреса веб-додатку скрипта вказана в `js/config.js` → `LEAD_ENDPOINT`.
+- Бот налаштовується в таблиці: меню **Telegram → 1. Підключити бота** (токен від @BotFather вставляється у вікно Google і зберігається у властивостях скрипта, не на сайті).
+- Перевірка: меню **Telegram → 2. Надіслати тестове повідомлення**.
+- Код скрипта: `apps-script.gs` (копія; робоча версія — у таблиці, Розширення → Apps Script).
+- Якщо змінюєте код скрипта: Ввести в дію → Керувати введеннями в дію → редагувати → Нова версія (адреса не зміниться).
 
-Сервер має повернути HTTP 200 (і, за бажання, `{"ok": true}`). Лише тоді відвідувач побачить «Дякуємо».
+Інші варіанти: будь-який вебхук CRM у `LEAD_ENDPOINT` (форма надсилає JSON у тілі запиту: name, phone, page, referrer, created_at, utm_*, gclid) або `send.php` на хостингу з PHP.
+
+Сайт показує «Дякуємо» лише після успішної відповіді `{"ok": true}`.
 
 ## Аналітика та реклама
 
